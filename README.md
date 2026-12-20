@@ -131,7 +131,7 @@ In this system, i also design an Acrylic chamber for holding VOC-generating samp
 ---
 
 <div align="center">
-  <img src="assets/Acrylic-chamber.png" alt="The physical Acrylic chamber design" width="800"/>
+  <img src="assets/Acrylic-chamber.jpg" alt="The physical Acrylic chamber design" width="800"/>
 </div>
 <br>
 ---
@@ -157,7 +157,7 @@ Developed in C using **STM32CubeIDE (HAL)**, the firmware executes a determinist
 **Current Project State:** Hardware v1.0 is fully fabricated, assembled, and bench-tested with precision reference resistors and continuous endurance runs.
 
 <div align="center">
-  <img src="assets/Prototyping-PCB.png" alt="Fabricated Version 1" width="800"/>
+  <img src="assets/Prototyping-PCB.jpg" alt="Fabricated Version 1" width="800"/>
 </div>
 <br>
 
