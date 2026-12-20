@@ -12,16 +12,11 @@ A compact, low-noise, 20-channel Metal-Oxide-Semiconductor (MOS) gas sensor arra
 > **Supervisor:** Assoc. Prof. Dr. Nguyễn Văn Duy  
 
 ---
-
-<!-- ===================================================================== -->
-<!-- 📸 IMAGE PLACEHOLDER 1: HERO / COMPLETE SYSTEM OVERVIEW               -->
-<!-- ===================================================================== -->
-> **[📸 INSERT IMAGE HERE: Complete Hardware Setup]**  
-> *Suggested image:* Photo of the assembled 20-channel E-Nose PCB connected to the sensor array module, HMI screen, and USB/power cables (corresponds to **Figure 4.2** in the report).  
-> *Markdown syntax:* `![Complete System Setup](docs/images/system_overview.jpg)`
-
+<div align="center">
+  <img src="assets/Prototype-version.png" alt="Prototype physical view" width="800"/>
+</div>
+<br>
 ---
-
 ## 📖 Table of Contents
 - [Overview & Motivation](#-overview--motivation)
 - [Key Features & Specifications](#-key-features--specifications)
@@ -65,12 +60,44 @@ This project solves these challenges using an **auto-ranging dynamic voltage div
 
 The 20 sensors are grouped into **4 clusters of 5 sensors**. During each scan step ($S_1$ through $S_5$), four 8:1 ultra-low-leakage analog multiplexers (`TMUX1108`) simultaneously route 4 sensors into 4 independent dynamic voltage dividers (`AD5235`). Buffered voltages (`OPA333`) are sampled in parallel by a 4-channel 16-bit Delta-Sigma ADC (`ADS1115`). Simultaneously, 4 linear feedback loops provide ripple-free DC heating power to each sensor cluster.
 
-<!-- ===================================================================== -->
-<!-- 📸 IMAGE PLACEHOLDER 2: SYSTEM BLOCK DIAGRAM & SIGNAL FLOW            -->
-<!-- ===================================================================== -->
-> **[📸 INSERT IMAGE HERE: System Architecture & Signal Flow Diagram]**  
-> *Suggested image:* Overall system block diagram and detailed SPI/I2C/UART signal flow (corresponds to **Figure 3.1** and **Figure 3.2** in the report).  
-> *Markdown syntax:* `![System Architecture](docs/images/block_diagram.png)`
+---
+```mermaid
+flowchart LR
+    Power["12 V adapter<br/>2S LiPo"] --> Buck["Buck converter<br/>12 V to 5 V"]
+    Buck --> Heater["Heater control modules"]
+    Buck --> LDO["LDO regulator<br/>5 V to 3.3 V"]
+    LDO --> MCU["MCU"]
+
+    MCU -->|SPI| DAC["DAC"]
+    DAC --> Driver["P-MOSFET + op-amp"]
+    Driver --> Sensors["20 MOS sensor channels"]
+
+    Sensors --> Mux["Multiplexer"]
+    Mux --> Divider["Voltage divider"]
+    Divider --> ADC["16-bit ADC"]
+    ADC --> MCU
+
+    MCU -->|UART| CPU["Host CPU / PC"]
+    MCU -->|I2C| ADC
+    MCU --> BLE["BLE + Wi-Fi"]
+    MCU --> HMI["HMI screen + buzzer"]
+```
+
+## Main Components
+
+| Block | Role |
+|---|---|
+| 20 MOS sensor channels | Capture gas-dependent changes in sensor resistance or voltage response. |
+| Heater control | Controls sensor-array operating temperature through DAC output and P-MOSFET/op-amp drive stages. |
+| Multiplexer | Routes analog sensor signals to the shared acquisition circuitry. |
+| Voltage divider | Conditions sensor-channel voltages to the ADC input range. |
+| 16-bit ADC | Converts conditioned analog signals into digital measurements. |
+| MCU | Controls sensing, heater operation, multiplexing, communication, and timing. |
+| Host CPU / PC | Provides logging, visualization, data processing, and model development. |
+| HMI | Displays status and provides a buzzer and local display interface. |
+| BLE + Wi-Fi | Enables wireless control and data transfer. |
+| 12 V adapter / 2S LiPo | Supplies the complete system and heater stages. |
+| Buck and LDO regulators | Produce regulated 5 V and 3.3 V rails for the acquisition electronics. |
 
 ---
 
@@ -88,17 +115,15 @@ Designed in **Altium Designer** as a compact 2-layer mixed-signal PCB with stric
    - Connects to the external sensor array board via a standardized **$2 \times 17$ (34-pin) IDC header (`J2`)**.
    - High-impedance analog traces are kept short near the bottom edge, surrounded by stitched ground polygons (`Via Stitching`) to suppress EMI.
 
-<!-- ===================================================================== -->
-<!-- 📸 IMAGE PLACEHOLDER 3: SCHEMATIC & PCB LAYOUT (2D / 3D)              -->
-<!-- ===================================================================== -->
-> **[📸 INSERT IMAGE HERE: Altium Hierarchical Schematic & 2D/3D PCB Layout]**  
-> *Suggested images:*  
-> 1. Hierarchical top-level schematic (**Figure 3.4**)  
-> 2. 2D PCB routing & 3D render (**Figure 3.5**)  
-> *Markdown syntax:*  
-> `![PCB 3D Render](docs/images/pcb_3d.png)`  
-> `![Schematic Overview](docs/images/schematic.png)`
+<div align="center">
+  <img src="assets/System's-Flow.png" alt="Components and the corresponding tranmission's peripherals" width="800"/>
+</div>
+<br>
 
+<div align="center">
+  <img src="assets/PCB-3D-view.png" alt="The PCB 3D view" width="800"/>
+</div>
+<br>
 ---
 
 ## 💻 Firmware & Auto-Ranging Algorithm
@@ -120,14 +145,10 @@ Developed in C using **STM32CubeIDE (HAL)**, the firmware executes a determinist
 
 **Current Project State:** Hardware v1.0 is fully fabricated, assembled, and bench-tested with precision reference resistors and continuous endurance runs.
 
-<!-- ===================================================================== -->
-<!-- 📸 IMAGE PLACEHOLDER 4: ASSEMBLED PCB & BENCH TESTING                 -->
-<!-- ===================================================================== -->
-> **[📸 INSERT IMAGE HERE: Fabricated PCB (Top/Bottom) & Test Bench]**  
-> *Suggested images:*  
-> 1. Close-up of the soldered Top and Bottom PCB layers (**Figure 4.1**)  
-> 2. Precision reference resistor array test setup (**Figure 4.4**)  
-> *Markdown syntax:* `![Assembled PCB](docs/images/pcb_assembled.jpg)`
+<div align="center">
+  <img src="assets/Prototyping-PCB.png" alt="Fabricated Version 1" width="800"/>
+</div>
+<br>
 
 ### 1. Micro-Heater Output Accuracy (`MCP4822` – `OPA2340` – `APM4015P`)
 Tested across 6 voltage setpoints from $0\text{ V}$ to $4.095\text{ V}$, achieving an average relative error of **$\approx 0.25\%$** (exceeding the $< 0.5\%$ design target):
@@ -145,15 +166,10 @@ Tested across 6 voltage setpoints from $0\text{ V}$ to $4.095\text{ V}$, achievi
 - **Endurance & Power:** Operated continuously for **3 hours** with zero MCU hangs, consistent sweep data, no component overheating, and an average current draw of **$0.15\text{ A}$** at $12\text{ V}$.
 - **Crosstalk Isolation:** In `Block 2/5`, an open-circuit channel (`Sen4-S2`, $R_{\text{ref}} = 225\text{ k}\Omega$) adjacent to active channels carrying up to $980\text{ mV}$ measured only **$0.37\text{ mV}$**, confirming minimal leakage and crosstalk.
 
-<!-- ===================================================================== -->
-<!-- 📸 IMAGE PLACEHOLDER 5: UART SERIAL LOG & HEATER/SAMPLING PLOTS       -->
-<!-- ===================================================================== -->
-> **[📸 INSERT IMAGE HERE: UART Terminal Output & Measurement Curves]**  
-> *Suggested images:*  
-> 1. Screenshot of the 20-channel UART full sweep terminal output (**Figure 4.6**)  
-> 2. Heater voltage linearity graph & ADC settling/sampling curves (**Figure 4.3** & **Figure 4.5**)  
-> *Markdown syntax:* `![UART Serial Log](docs/images/uart_output.png)`
-
+<div align="center">
+  <img src="assets/Output's-log.png" alt="The terminal output of test-running" width="800"/>
+</div>
+<br>
 ---
 
 ## 📁 Repository Structure
