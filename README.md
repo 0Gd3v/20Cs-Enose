@@ -13,7 +13,7 @@ A compact, low-noise, 20-channel Metal-Oxide-Semiconductor (MOS) gas sensor arra
 
 ---
 <div align="center">
-  <img src="assets/Prototype-version.png" alt="Prototype physical view" width="800"/>
+  <img src="assets/Prototype-version.jpg" alt="Prototype physical view" width="800"/>
 </div>
 <br>
 ---
