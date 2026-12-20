@@ -126,6 +126,17 @@ Designed in **Altium Designer** as a compact 2-layer mixed-signal PCB with stric
 <br>
 ---
 
+In this system, i also design an Acrylic chamber for holding VOC-generating samples, the physical effective volume of this chamber is 2.7 litter.
+
+---
+
+<div align="center">
+  <img src="assets/Acrylic-chamber.png" alt="The physical Acrylic chamber design" width="800"/>
+</div>
+<br>
+---
+
+
 ## 💻 Firmware & Auto-Ranging Algorithm
 
 Developed in C using **STM32CubeIDE (HAL)**, the firmware executes a deterministic 5-block sweep (`Block 1/5` to `Block 5/5`) to measure all 20 channels:
